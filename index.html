@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="left-side">
+      <h1><i>Hello, Welcome!</i></h1>
+      <p>Don't have an account?</p>
+      <button id="register-btn">Register</button>
+    </div>
+
+    <div class="right-side">
+      <h2>Login</h2>
+      <div class="input-group">
+        <input type="text" id="loginUsername" placeholder="Username">
+        <span class="icon">👤</span>
+      </div>
+
+      <div class="input-group">
+        <input type="password" id="loginPassword" placeholder="Pass Word">
+        <span class="icon">🔒</span>
+      </div>
+
+      <a href="#" class="forgot">Forgot Pass word</a>
+      <button class="login-btn">Login</button>
+    </div>
+  </div>
+
+  <!-- REGISTRATION POPUP -->
+  <div class="popup-overlay" id="popupOverlay">
+    <div class="popup-container">
+      <h2>Register</h2>
+      <p class="popup-subtitle">Signup and place your order</p>
+      
+      <form id="registrationForm">
+        <div class="popup-input-group">
+          <input type="text" placeholder="First Name" id="firstName" required>
+          <div class="error-message" id="firstNameError"></div>
+        </div>
+
+        <div class="popup-input-group">
+          <input type="text" placeholder="Last Name" id="lastName" required>
+          <div class="error-message" id="lastNameError"></div>
+        </div>
+
+        <div class="popup-input-group">
+          <input type="email" placeholder="Email" id="email" required>
+          <div class="error-message" id="emailError"></div>
+        </div>
+
+        <div class="popup-input-group">
+          <input type="password" placeholder="Pass word" id="password" required minlength="6">
+          <div class="error-message" id="passwordError"></div>
+        </div>
+
+        <div class="popup-input-group">
+          <input type="password" placeholder="Confirm Pass word" id="confirmPassword" required>
+          <div class="error-message" id="confirmPasswordError"></div>
+        </div>
+
+        <button type="submit" class="popup-submit-btn">Submit</button>
+      </form>
+      
+      <span class="popup-close" id="closeBtn">&times;</span>
+    </div>
+  </div>
+
+  <script>
+    // ================= POPUP HANDLING =================
+    const popupOverlay = document.getElementById('popupOverlay');
+    document.getElementById('register-btn').addEventListener('click', () => popupOverlay.style.display = 'flex');
+    document.getElementById('closeBtn').addEventListener('click', () => closePopup());
+    popupOverlay.addEventListener('click', (e) => { if (e.target === popupOverlay) closePopup(); });
+
+    function closePopup() {
+      popupOverlay.style.display = 'none';
+      resetForm();
+    }
+
+    // ================= REGISTRATION =================
+    const registrationForm = document.getElementById('registrationForm');
+    registrationForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      if(validateForm()){
+        // Combine first name + last name as username
+        const username = document.getElementById('firstName').value.trim() + " " +
+                         document.getElementById('lastName').value.trim();
+        const password = document.getElementById('password').value.trim();
+        localStorage.setItem('registeredUser', JSON.stringify({username, password}));
+        alert('Registration successful! You can now log in.');
+        closePopup();
+      }
+    });
+
+    function validateForm(){
+      let isValid = true;
+
+      const firstName = document.getElementById('firstName');
+      const lastName = document.getElementById('lastName');
+      const email = document.getElementById('email');
+      const password = document.getElementById('password');
+      const confirmPassword = document.getElementById('confirmPassword');
+
+      // Clear previous errors
+      document.querySelectorAll('.error-message').forEach(e => e.textContent = '');
+
+      if(!firstName.value.trim()){ document.getElementById('firstNameError').textContent = 'Required'; isValid=false; }
+      if(!lastName.value.trim()){ document.getElementById('lastNameError').textContent = 'Required'; isValid=false; }
+      if(!email.value.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)){ document.getElementById('emailError').textContent='Invalid'; isValid=false; }
+      if(!password.value || password.value.length<6){ document.getElementById('passwordError').textContent='Min 6 chars'; isValid=false; }
+      if(confirmPassword.value !== password.value){ document.getElementById('confirmPasswordError').textContent='Passwords do not match'; isValid=false; }
+
+      return isValid;
+    }
+
+    function resetForm(){
+      registrationForm.reset();
+      document.querySelectorAll('.error-message').forEach(e => e.textContent = '');
+    }
+
+    // ================= LOGIN =================
+    document.querySelector('.login-btn').addEventListener('click', function(){
+      const inputUsername = document.getElementById('loginUsername').value.trim();
+      const inputPassword = document.getElementById('loginPassword').value.trim();
+      const savedUser = JSON.parse(localStorage.getItem('registeredUser'));
+
+      if(savedUser && inputUsername === savedUser.username && inputPassword === savedUser.password){
+        // Successful login → redirect to home page
+        window.location.href = 'main.html';
+      } else {
+        alert('Incorrect username or password!');
+      }
+    });
+
+  </script>
+</body>
+</html>

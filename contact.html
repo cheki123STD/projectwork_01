@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafeteria Contact & Feedback</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: Arial, sans-serif; }
+    body { display: flex; flex-direction: column; min-height: 100vh; }
+
+    /* Top yellow bar containing logo + navigation */
+    .top-bar {
+        width: 100%;
+        background: rgb(229, 162, 62);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 20px;
+        box-sizing: border-box;
+    }
+
+    .top-bar .logo {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: url('photo_2025-11-09_13-47-43.jpg') center/cover no-repeat;
+        border: 3px solid #fff;
+    }
+
+    /* Navigation inside top-bar with proper spacing */
+    .top-bar .nav-horizontal {
+        display: flex;
+        justify-content: flex-end;
+        font-weight: bold;
+    }
+
+    .top-bar .nav-horizontal a {
+        color: black;
+        text-decoration: none;
+        padding: 5px 8px;
+        margin-left: 25px; /* reduced spacing between links */
+        transition: color 0.3s;
+    }
+
+    .top-bar .nav-horizontal a:first-child { margin-left: 0; }
+
+    .top-bar .nav-horizontal a:hover { color: #ea0e0e; }
+
+    header {
+        background: url('food.jpg') no-repeat center/cover;
+        height: 250px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        color: white;
+        position: relative;
+    }
+
+    header h1 {
+        font-size: 2.5rem;
+        text-shadow: 2px 2px 5px rgba(0,0,0,0.6);
+        z-index: 1;
+    }
+
+    main {
+        flex: 1;
+        padding: 80px 20px 40px 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .contact-text {
+        flex: 1 1 45%;
+        font-size: 1.2rem;
+        margin-bottom: 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .contact-info {
+        flex: 1 1 45%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .contact-info div { font-size: 1.1rem; }
+
+    .contact-info div:first-child { margin-bottom: 40px; } 
+
+    /* Feedback Button */
+    .feedback-btn {
+        margin-top: 20px;
+        padding: 12px 25px;
+        background: red;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background 0.3s;
+    }
+
+    .feedback-btn:hover { background: darkred; }
+
+    /* Popup Form */
+    .popup {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.5);
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+    }
+
+    .popup-content {
+        background: #e0e0e0;
+        padding: 30px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .popup-content img {
+        width: 80px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+    }
+
+    .popup-content h2 {
+        margin-bottom: 20px;
+        font-size: 1.3rem;
+    }
+
+    .stars {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 15px;
+        cursor: pointer;
+    }
+
+    .stars span {
+        font-size: 2.2rem;
+        color: #ccc;
+        transition: color 0.2s;
+    }
+
+    .stars span.hover,
+    .stars span.selected { color: gold; }
+
+    textarea {
+        width: 100%;
+        padding: 10px;
+        resize: none;
+        border-radius: 12px;
+        border: 1px solid #ccc;
+        margin-bottom: 15px;
+        font-size: 1rem;
+    }
+
+    .submit-btn {
+        background: green;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+    }
+
+    .submit-btn:hover { background: darkgreen; }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 15px 0;
+        background: #222;
+        color: white;
+    }
+
+    footer .social-icons {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        font-size: 1.5rem;
+    }
+
+    footer .social-icons a {
+    color: white;
+    font-size: 1.8rem; /* slightly bigger icons */
+    margin: 0 10px;     /* adds horizontal spacing */
+    transition: color 0.3s;
+}
+
+
+    footer .social-icons a:hover { color: #ff9900; }
+
+    /* Responsive */
+    @media(max-width: 768px) {
+        main { flex-direction: column; align-items: center; }
+        .contact-text, .contact-info { flex: 1 1 100%; }
+        header h1 { font-size: 2rem; }
+        .top-bar { flex-direction: column; gap: 10px; align-items: center; }
+        .top-bar .nav-horizontal { gap: 20px; flex-wrap: wrap; justify-content: center; }
+        .top-bar .nav-horizontal a { margin-left: 0; }
+    }
+</style>
+</head>
+<body>
+
+<!-- Top yellow bar with logo and navigation -->
+<div class="top-bar">
+    <div class="logo"></div>
+    <nav class="nav-horizontal">
+        <a href="home.html">Home</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservation.html">Reservation</a>
+        <a href="about.html">About Us</a>
+        <a href="contact.html">Contact</a>
+        <a href="cancellation.html">Cancellation</a>
+    </nav>
+</div>
+
+<!-- Banner below top bar -->
+<header>
+    <h1><mark>Contact Us</mark></h1>
+</header>
+
+<main>
+    <div class="contact-text">
+        Feel free to contact us for any queries or suggestions regarding our cafeteria services.
+        <button class="feedback-btn">Give Feedback</button>
+    </div>
+    <div class="contact-info">
+        <div>
+            <strong>Phone Number</strong><br>
+            📞 +975 1234 5678
+        </div>
+        <div>
+            <strong>Email Address</strong><br>
+            ✉️ cafeteria@example.com
+        </div>
+    </div>
+</main>
+
+<!-- Popup Feedback Form -->
+<div class="popup">
+    <div class="popup-content">
+        <span class="close-btn">&times;</span>
+        <img src="con.jpg" alt="Food Image">
+        <h2>Your feedback is important to us</h2>
+        <div class="stars">
+            <span data-value="1">★</span>
+            <span data-value="2">★</span>
+            <span data-value="3">★</span>
+            <span data-value="4">★</span>
+            <span data-value="5">★</span>
+        </div>
+        <textarea rows="4" placeholder="Write your comments..."></textarea>
+        <button class="submit-btn">Submit</button>
+    </div>
+</div>
+
+<footer>
+   
+    <p>© 2025 All rights reserved. @projectwork.</p>
+  
+    <div class="social-icons">
+        <a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://telegram.org/" target="_blank" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+</footer>
+
+<script>
+    // Popup functionality
+    const feedbackBtn = document.querySelector('.feedback-btn');
+    const popup = document.querySelector('.popup');
+    const closeBtn = document.querySelector('.close-btn');
+    feedbackBtn.addEventListener('click', () => popup.style.display = 'flex');
+    closeBtn.addEventListener('click', () => popup.style.display = 'none');
+    window.addEventListener('click', (e) => { if(e.target === popup) popup.style.display = 'none'; });
+
+    // Star rating
+    const stars = document.querySelectorAll('.stars span');
+    let selectedRating = 0;
+    stars.forEach(star => {
+        star.addEventListener('mouseover', () => {
+            stars.forEach(s => s.classList.remove('hover'));
+            for(let i=0; i<star.dataset.value; i++) stars[i].classList.add('hover');
+        });
+        star.addEventListener('mouseout', () => stars.forEach(s => s.classList.remove('hover')));
+        star.addEventListener('click', () => {
+            selectedRating = star.dataset.value;
+            stars.forEach(s => s.classList.remove('selected'));
+            for(let i=0; i<selectedRating; i++) stars[i].classList.add('selected');
+        });
+    });
+
+    // Submit feedback
+    document.querySelector('.submit-btn').addEventListener('click', () => {
+        alert(`Thank you for your feedback! You rated ${selectedRating} stars.`);
+        document.querySelector('textarea').value = '';
+        stars.forEach(s => s.classList.remove('selected'));
+        selectedRating = 0;
+        popup.style.display = 'none';
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>College Cafeteria — Menu</title>
+<link rel="stylesheet" href="menu.css">
+</head>
+<body>
+
+<div class="menu-wrapper">
+
+  <div class="menu-container">
+    <nav>
+      <a href="main.html">Home</a>
+      <a href="cancel.html">Cancel Order</a>
+    </nav>
+
+    <header>Menu List</header>
+
+    <div class="cols" style="margin-top:18px;">
+      <div class="col">
+        <h3>Rice Dishes</h3>
+        <div class="menu-items">
+          <div class="menu-item" data-item="Rice and curry" data-price="150" data-requires="true">
+            <div class="left">
+              <div class="name">Rice and curry</div>
+              <div class="chosen" style="display:none;"></div>
+            </div>
+            <div style="display:flex;align-items:center;">
+              <div class="meta">Nu. 150</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+          <div class="menu-item" data-item="Fried rice" data-price="60" data-requires="true">
+            <div class="left">
+              <div class="name">Fried rice</div>
+              <div class="chosen" style="display:none;"></div>
+            </div>
+            <div style="display:flex;align-items:center;">
+              <div class="meta">Nu. 60</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <h3>Fast Foods</h3>
+        <div class="menu-items">
+          <div class="menu-item" data-item="Koka" data-price="50" data-requires="true">
+            <div class="left">
+              <div class="name">Koka</div>
+              <div class="chosen" style="display:none;"></div>
+            </div>
+            <div style="display:flex;align-items:center;">
+              <div class="meta">Nu. 50</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+          <div class="menu-item" data-item="Chowmein" data-price="45" data-requires="false">
+            <div class="left"><div class="name">Chowmein</div></div>
+            <div style="display:flex;align-items:center;">
+              <div class="meta">Nu. 45</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+          <div class="menu-item" data-item="Momo" data-price="50" data-requires="true">
+            <div class="left">
+              <div class="name">Momo</div>
+              <div class="chosen" style="display:none;"></div>
+            </div>
+            <div style="display:flex;align-items:center;">
+              <div class="meta">Nu. 50</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+          <div class="menu-item" data-item="Chillichop" data-price="20" data-requires="false">
+            <div class="left"><div class="name">Chillichop</div></div>
+            <div style="display:flex;align-items:center;">
+              <div class="meta">Nu. 20</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+          <div class="menu-item" data-item="Samosa" data-price="50" data-requires="false">
+            <div class="left"><div class="name">Samosa</div></div>
+            <div style="display:flex;align-items:center;">
+              <div class="meta">Nu. 50</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+          <div class="menu-item" data-item="Pokora" data-price="20" data-requires="false">
+            <div class="left"><div class="name">Pokora</div></div>
+            <div style="display:flex;align-items:center;">
+              <div class="meta">Nu. 20</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col">
+        <h3>Beverages</h3>
+        <div class="menu-items">
+          <div class="menu-item" data-item="Suja" data-price="50" data-requires="false">
+            <div class="left"><div class="name">Suja</div></div>
+            <div style="display:flex;align-items:center;">
+              <div class="meta">Nu. 50</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+          <div class="menu-item" data-item="Coffee" data-price="80" data-requires="false">
+            <div class="left"><div class="name">Coffee</div></div>
+            <div style="display:flex;align-items:center;">
+              <div class="meta">Nu. 80</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+          <div class="menu-item" data-item="Soft drinks" data-price="50" data-requires="false">
+            <div class="left"><div class="name">Soft drinks</div></div>
+            <div style="display:flex;align-items:center;">
+              <div class="meta">Nu. 50</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+          <div class="menu-item" data-item="Water" data-price="10" data-requires="false">
+            <div class="left"><div class="name">Water</div></div>
+            <div style="display:flex;align-items:center;">
+              <div class="meta">Nu. 10</div>
+              <div class="check">✓</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button class="order-btn" id="orderBtn">
+      <img src="https://cdn-icons-png.flaticon.com/512/706/706164.png" width="28" alt=""> Order
+    </button>
+
+  </div>
+
+  <div class="menu-image">
+    <img src="photo_2025-11-07_23-05-41.jpg" alt="Menu Image">
+  </div>
+
+</div>
+
+<div class="modal-bg" id="confirmBg">
+  <div class="modal">
+    <h4>Confirm your order</h4>
+    <div class="items" id="confirmItems"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <div style="font-weight:700" id="totalPrice">Total: Nu. 0</div>
+      <div class="actions">
+        <button class="btn btn-cancel" onclick="cancelOrder()">Cancel</button>
+        <button class="btn" onclick="placeOrder()">Place Order</button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="menu.js"></script>
+</body>
+</html>

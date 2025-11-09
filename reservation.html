@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table Reservation</title>
+  <link rel="stylesheet" href="reser.css">
+  <script src="main.js"></script>
+</head>
+<body>
+
+
+<header class="header">
+<div class="nav-bar">
+  <div class="hamburger" id="hamburgerMenu">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <div class="back-arrow" onclick="window.location.href='main.html'">
+    &#8592;
+  </div>
+</div>
+
+<div class="sidebar" id="sidebarMenu">
+  <ul>
+    <li><a href="main.html">Home</a></li>
+    <li><a href="about.html">About Us</a></li>
+    <li><a href="reservation.html">Table Reservation</a></li>
+    <li><a href="cancellation.html">Cancellation</a></li>
+    <li><a href="menu.html">Menu List</a></li>
+    <li><a href="contact.html">Contact Us</a></li>
+  </ul>
+</div>
+
+
+
+    <h1>Table Reservation</h1>
+    <hr class="divider">
+  </header>
+
+  <p class="tagline">Book a table to enjoy your meals!</p>
+<p id="displayDate" class="selected-date"></p>
+
+  <div class="table-row">
+    <div class="table">1</div>
+    <div class="table">2</div>
+    <div class="table">3</div>
+    <div class="table">4</div>
+  </div>
+
+  <div class="table-row">
+    <div class="table">5</div>
+    <div class="table">6</div>
+    <div class="table">7</div>
+    <div class="table">8</div>
+  </div>
+
+  <div class="table-row">
+    <div class="table">9</div>
+    <div class="table">10</div>
+    <div class="table">11</div>
+    <div class="table">12</div>
+  </div>
+
+  <div class="table-row">
+    <div class="table">13</div>
+    <div class="table">14</div>
+    <div class="table">15</div>
+    <div class="table">16</div>
+  </div>
+
+  <div id="checkinContainer"></div>
+
+  <div class="info-panel">
+  <p><strong>Total Seats:</strong> 16</p>
+  <div class="legend">
+    <div><span class="available-box"></span> Available seat</div>
+    <div><span class="reserved-box"></span> Reserved seat</div>
+    <p>select any table in your convinience! <br> 
+      Your table will be reserved for you.</p>
+  </div>
+
+  <div class="container"></div>
+  <p>NOTES: <br> Your table will be canceled within 3 hrs of booking. <br> 
+  For further manual booking, please contact us.</p></div>
+</div>
+
+  
+<div class="booking-section" id="bookingSection" style="display: none;">
+  <div class="logo-container">
+    <img src="OIP.jpg" alt="Canteen Cafeteria Logo">
+  </div>
+
+  <h2>Booking Details</h2>
+
+  <label for="date"><strong>Select Date:</strong></label><br>
+  <input type="date" id="date"><br><br>
+
+  <label for="duration"><strong>Duration:</strong></label><br>
+  <select id="duration">
+    <option value="">Select Duration</option>
+    <option>30 Minutes</option>
+    <option>1 Hour</option>
+    <option>1 Hour 30 Minutes</option>
+    <option>2 Hours</option>
+  </select><br><br>
+
+  <label for="tableNumber"><strong>Table Number:</strong></label><br>
+  <input type="number" id="tableNumber" min="1" max="16" placeholder="Enter table no."><br><br>
+
+  <button id="finishBooking">Confirm Booking</button>
+
+</div>
+
+
+  <button id="bookNow">Book Now</button>
+
+  <footer>
+    <hr class="divider">
+    <p>© 2025 All rights reserved. @projectwork.</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,161 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background-color: #646363;
+  color: rgb(8, 7, 7);
+}
+
+.header {
+  position: relative;
+  background-image: url('https://img.freepik.com/free-photo/top-view-table-full-delicious-food-composition_23-2149141340.jpg');
+  background-size: cover;
+  background-position: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+mark {
+  background-color: #101010;   
+  color: white;               
+  padding: 3px 6px;
+  border-radius: 4px;
+}
+
+
+.left-logo img {
+  width: 200px;
+  border-radius: 50%;
+  position: absolute;
+  top: 50px;
+  left: 50px;
+  background: white;
+  padding: 5px;
+}
+
+.back-btn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  background: #111111;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.back-btn:hover {
+  color: #ffffff;
+  background-color: #ed0909;
+  transform: scale(1.05);  
+} 
+.popular {
+  text-align: center;
+  padding: 20px;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+.carousel-container {
+  position: relative;
+  width: 200px;      
+  margin: 0 auto;    
+  overflow: hidden;
+  padding: 20px 0;
+}
+
+.carousel-track {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.carousel-track .item {
+  min-width: 200px;   
+  text-align: center;
+}
+
+.item img {
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 20px;  
+  border: 3px solid white;
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.4);
+  border: none;
+  color: white;
+  font-size: 20px;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.arrow.left {
+  left: -45px;   
+}
+
+.arrow.right {
+  right: -45px;
+}
+
+
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.5);
+  border: none;
+  color: white;
+  font-size: 30px;
+  padding: 10px;
+  cursor: pointer;
+  border-radius: 50%;
+}
+
+.arrow.left {
+  left: 10px;
+}
+
+.arrow.right {
+  right: 10px;
+}
+
+.arrow:hover {
+  background: rgba(0,0,0,0.8);
+}
+
+
+.info{
+    background: #837f7f;
+    padding: 15px;
+    margin: 20px;
+    border-radius: 15px;
+    font-size: 18px;
+    line-height: 1.6;
+    position: left;
+}
+
+
+.note-box {
+  background: #f58719;
+  padding: 20px;
+  margin: 20px;
+  border-radius: 90px;
+  border-left: 5px solid #00ff99;
+}
+
+.note-box h3 {
+  color: #151414;
+}
+
+footer {
+  background: #222;
+  text-align: center;
+  padding: 12px;
+  font-size: 14px;
+}

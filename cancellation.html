@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cancel Orders</title>
+  <link rel="stylesheet" href="mack.css">
+  <style>
+    /* Ensure page matches your confirmation popup style */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #40413e;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .ack-container {
+      background-color: #f5aa48;
+      padding: 30px;
+      border-radius: 12px;
+      width: 90%;
+      max-width: 450px;
+      text-align: center;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    .ack-container h1 {
+      font-size: 24px;
+      color: #e02121;
+      margin-bottom: 15px;
+    }
+
+    #timer {
+      font-weight: bold;
+      margin-bottom: 20px;
+      font-size: 18px;
+      color: #333;
+    }
+
+    #orderList {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    .cancel-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: #ffe4c4;
+      padding: 12px 15px;
+      border-radius: 8px;
+      font-size: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+
+    .cancel-btn {
+      background-color: #e74c3c;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .cancel-btn:hover {
+      background-color: #c0392b;
+    }
+
+    .back-btn {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 8px 20px;
+      background-color: #c95e2e;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-weight: bold;
+      text-decoration: none;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: #a63b1f;
+    }
+
+    .empty {
+      font-size: 16px;
+      color: #555;
+      text-align: center;
+      padding: 15px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ack-container">
+    <h1>Cancel Your Orders</h1>
+
+    <!-- Countdown timer -->
+    <div id="timer">Loading timer...</div>
+
+    <!-- List of orders -->
+    <div id="orderList">
+      <!-- JS will populate items here -->
+    </div>
+
+    <!-- Back button to home page -->
+    <a href="main.html" class="back-btn">Back to Home</a>
+  </div>
+
+  <script>
+    const orderList = document.getElementById("orderList");
+    const timerEl = document.getElementById("timer");
+
+    // ✅ Get saved order
+    const savedOrder = JSON.parse(localStorage.getItem("canteen_order"));
+
+    // ✅ If no order
+    if (!savedOrder || savedOrder.items.length === 0) {
+      orderList.innerHTML = "<div class='empty'>No active orders.</div>";
+    } else {
+      let markup = "";
+      savedOrder.items.forEach((item, index) => {
+        markup += `
+          <div class="cancel-item">
+            <span>${item.name}${item.option ? " (" + item.option + ")" : ""} - Nu. ${item.price}</span>
+            <button class="cancel-btn" onclick="removeItem(${index})">Cancel</button>
+          </div>
+        `;
+      });
+      orderList.innerHTML = markup;
+    }
+
+    // ✅ Remove item
+    function removeItem(index) {
+      savedOrder.items.splice(index, 1);
+      localStorage.setItem("canteen_order", JSON.stringify(savedOrder));
+      location.reload();
+    }
+
+    // ✅ Countdown Timer (30 minutes)
+    let endTime = savedOrder ? savedOrder.time + 30 * 60 * 1000 : 0;
+
+    function updateTimer() {
+      if (!endTime) return;
+
+      let now = Date.now();
+      let remaining = endTime - now;
+
+      if (remaining <= 0) {
+        timerEl.textContent = "⛔ Cancellation period expired!";
+        document.querySelectorAll(".cancel-btn").forEach(btn => btn.disabled = true);
+        return;
+      }
+
+      let minutes = Math.floor(remaining / 60000);
+      let seconds = Math.floor((remaining % 60000) / 1000);
+
+      timerEl.textContent =
+        `Time left to cancel: ${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+    }
+
+    setInterval(updateTimer, 1000);
+  </script>
+</body>
+</html>

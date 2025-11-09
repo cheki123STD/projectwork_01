@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check-In Page</title>
+  <link rel="stylesheet" href="checkin.css">
+</head>
+<body>
+
+  <div class="back-arrow" id="backArrow">&#8592;</div>
+
+  <div class="container">
+    <h2>Check-In Details</h2>
+
+    <!-- Booking Info -->
+    <div id="bookingInfo"></div>
+
+    <h3>Tables</h3>
+    <div class="table-layout" id="tableLayout"></div>
+
+    <div class="legend">
+      <span class="available"></span> Available &nbsp;&nbsp;
+      <span class="booked"></span> Booked
+    </div>
+
+    <!-- Back Button -->
+    <button id="backBtn">Back to Home</button>
+  </div>
+
+  <script src="checkin.js"></script>
+  <script>
+    // Make Back button clickable
+    const backBtn = document.getElementById("backBtn");
+    backBtn.addEventListener("click", () => {
+      window.location.href = "main.html"; 
+    });
+  </script>
+</body>
+</html>
