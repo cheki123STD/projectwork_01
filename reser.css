@@ -278,6 +278,17 @@ h1 {
     width: 70px;
     height: 70px;
   }
+
+  /* Header adjustments */
+  .nav-bar {
+    flex-wrap: wrap;
+    padding: 10px 15px;
+  }
+
+  .back-arrow {
+    font-size: 1.8em;
+    padding: 8px 15px;
+  }
 }
 
 /* Phones */
@@ -312,6 +323,26 @@ h1 {
   #bookNow, #finishBooking {
     padding: 8px 20px;
     font-size: 0.9em;
+  }
+
+  /* Header / sidebar */
+  .nav-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hamburger {
+    margin-bottom: 10px;
+  }
+
+  .sidebar {
+    width: 200px;
+    padding-top: 50px;
+  }
+
+  .sidebar ul li a {
+    font-size: 16px;
+    padding: 6px 10px;
   }
 }
 
@@ -351,6 +382,26 @@ h1 {
 
   .back-arrow {
     font-size: 1.5em;
-    padding: 8px 15px;
+    padding: 6px 12px;
+  }
+
+  .hamburger {
+    width: 25px;
+  }
+
+  .hamburger div {
+    width: 25px;
+    height: 3px;
+  }
+
+  .sidebar {
+    width: 180px;
+    padding-top: 40px;
+  }
+
+  .sidebar ul li a {
+    font-size: 14px;
+    padding: 5px 8px;
   }
 }
+
