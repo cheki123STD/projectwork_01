@@ -80,7 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
   });
 
   /* ==============================
-     FINISH BOOKING
+     FINISH BOOKING  ✅ FIXED HERE
   ============================== */
   if (finishBooking) {
     finishBooking.addEventListener('click', () => {
@@ -117,7 +117,12 @@ document.addEventListener("DOMContentLoaded", function () {
       });
 
       localStorage.setItem("bookedTables", JSON.stringify(bookedTables));
+
+      /* ✅ FIX START — store date & duration as well */
       localStorage.setItem("latestBookingTable", tableNo);
+      localStorage.setItem("latestBookingDate", date);
+      localStorage.setItem("latestBookingDuration", duration);
+      /* ✅ FIX END */
 
       const table = Array.from(tables).find(t => t.textContent === tableNo);
       if (table) table.classList.add("booked", "my-booking");
@@ -127,8 +132,7 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   /* ==============================
-     ✅ AUTO-UPDATE TABLE COLORS (RED → GREEN)
-     ✅ FORCE 30s EXPIRY — TEST MODE
+     AUTO-UPDATE TABLE COLORS
   ============================== */
   setInterval(() => {
 
@@ -160,7 +164,8 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
 
-  }, 1000); // ✅ checks every second
+  }, 1000); // checks every second
+
 
   /* ==============================
      SEARCH BAR FUNCTIONALITY
@@ -172,24 +177,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const query = searchInput.value.trim().toLowerCase();
 
     switch(query) {
-      case "home":
-        window.location.href = "home.html"; break;
+      case "home": window.location.href = "home.html"; break;
       case "about":
-      case "about us":
-        window.location.href = "about.html"; break;
-      case "menu":
-        window.location.href = "menu.html"; break;
-      case "reservation":
-        window.location.href = "reservation.html"; break;
+      case "about us": window.location.href = "about.html"; break;
+      case "menu": window.location.href = "menu.html"; break;
+      case "reservation": window.location.href = "reservation.html"; break;
       case "cancellation":
-      case "cancel":
-        window.location.href = "cancellation.html"; break;
+      case "cancel": window.location.href = "cancellation.html"; break;
       case "contact":
-      case "contact us":
-        window.location.href = "contact.html"; break;
-      default:
-        alert("Page not found. Please enter a valid option.");
-        break;
+      case "contact us": window.location.href = "contact.html"; break;
+      default: alert("Page not found. Please enter a valid option."); break;
     }
   });
 
@@ -197,38 +194,34 @@ document.addEventListener("DOMContentLoaded", function () {
     if(e.key === "Enter") searchBtn.click();
   });
 
-/* ==============================
-   LOGOUT ICON FUNCTIONALITY
-============================== */
-const logoutPopup = document.getElementById("logoutPopup"); // the overlay
-const userIcon = document.getElementById("user-lap");      // person icon
-const closeLogout = document.getElementById("closeLogout");
-const cancelLogout = document.getElementById("cancelLogout");
-const confirmLogout = document.getElementById("confirmLogout");
 
-// Initially hide popup (just in case CSS is wrong)
-logoutPopup.style.display = "none";
+  /* ==============================
+     LOGOUT POPUP
+  ============================== */
+  const logoutPopup = document.getElementById("logoutPopup");
+  const userIcon = document.getElementById("user-lap");
+  const closeLogout = document.getElementById("closeLogout");
+  const cancelLogout = document.getElementById("cancelLogout");
+  const confirmLogout = document.getElementById("confirmLogout");
 
-// Show popup only when user clicks the icon
-userIcon.addEventListener("click", () => {
-  logoutPopup.style.display = "flex"; // flex centers it
-});
-
-// Close popup when clicking X or Cancel
-closeLogout.addEventListener("click", () => {
   logoutPopup.style.display = "none";
-});
-cancelLogout.addEventListener("click", () => {
-  logoutPopup.style.display = "none";
-});
 
-// Confirm logout → redirect to login page
-confirmLogout.addEventListener("click", () => {
-  localStorage.clear(); // clear session if needed
-  window.location.href = "index.html"; // go to login page
-});
+  userIcon.addEventListener("click", () => {
+    logoutPopup.style.display = "flex";
+  });
 
+  closeLogout.addEventListener("click", () => {
+    logoutPopup.style.display = "none";
+  });
 
+  cancelLogout.addEventListener("click", () => {
+    logoutPopup.style.display = "none";
+  });
+
+  confirmLogout.addEventListener("click", () => {
+    localStorage.clear();
+    window.location.href = "index.html";
+  });
 
   /* ==============================
      LOGO CLICK → HOME
