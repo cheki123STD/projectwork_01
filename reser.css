@@ -278,17 +278,6 @@ h1 {
     width: 70px;
     height: 70px;
   }
-
-  /* Header adjustments */
-  .nav-bar {
-    flex-wrap: wrap;
-    padding: 10px 15px;
-  }
-
-  .back-arrow {
-    font-size: 1.8em;
-    padding: 8px 15px;
-  }
 }
 
 /* Phones */
@@ -299,50 +288,28 @@ h1 {
   }
 
   .table-row {
-    gap: 15px;
+    gap: 12px;
+    flex-wrap: wrap; /* wrap tables in new lines if needed */
+    justify-content: center;
   }
 
   .table {
-    width: 50px;
-    height: 50px;
+    width: 45px;
+    height: 45px;
     font-size: 0.8em;
   }
 
+  /* Move info panel below tables */
   .info-panel {
-    top: 100px;
-    right: 20px;
-    width: 160px;
-    padding: 12px;
-  }
-
-  .logo-container img {
-    width: 60px;
-    height: 60px;
+    position: static;
+    margin: 20px auto 0 auto;
+    width: 90%;
+    text-align: center;
   }
 
   #bookNow, #finishBooking {
     padding: 8px 20px;
     font-size: 0.9em;
-  }
-
-  /* Header / sidebar */
-  .nav-bar {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .hamburger {
-    margin-bottom: 10px;
-  }
-
-  .sidebar {
-    width: 200px;
-    padding-top: 50px;
-  }
-
-  .sidebar ul li a {
-    font-size: 16px;
-    padding: 6px 10px;
   }
 }
 
@@ -353,55 +320,24 @@ h1 {
     padding: 12px;
   }
 
-  .table {
-    width: 40px;
-    height: 40px;
-    font-size: 0.7em;
-  }
-
   .table-row {
     gap: 10px;
   }
 
-  .info-panel {
-    top: 80px;
-    right: 10px;
-    width: 140px;
-    padding: 10px;
+  .table {
+    width: 35px;
+    height: 35px;
+    font-size: 0.7em;
   }
 
-  .logo-container img {
-    width: 50px;
-    height: 50px;
+  /* Info panel below tables for small screens */
+  .info-panel {
+    width: 95%;
+    font-size: 0.9em;
   }
 
   #bookNow, #finishBooking {
     padding: 6px 15px;
     font-size: 0.8em;
   }
-
-  .back-arrow {
-    font-size: 1.5em;
-    padding: 6px 12px;
-  }
-
-  .hamburger {
-    width: 25px;
-  }
-
-  .hamburger div {
-    width: 25px;
-    height: 3px;
-  }
-
-  .sidebar {
-    width: 180px;
-    padding-top: 40px;
-  }
-
-  .sidebar ul li a {
-    font-size: 14px;
-    padding: 5px 8px;
-  }
 }
-
