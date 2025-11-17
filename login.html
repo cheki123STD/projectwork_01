@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logout</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f0f0;
+    }
+
+    .logout-box {
+      background-color: white;
+      padding: 40px 50px;
+      border-radius: 10px;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    }
+
+    .logout-box h2 {
+      margin-bottom: 20px;
+    }
+
+    .logout-box button {
+      padding: 10px 25px;
+      margin: 10px;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .logout-btn {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    .logout-btn:hover {
+      background-color: #c0392b;
+    }
+
+    .cancel-btn {
+      background-color: #bdc3c7;
+      color: black;
+    }
+
+    .cancel-btn:hover {
+      background-color: #95a5a6;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="logout-box">
+    <h2>Do you want to log out?</h2>
+    <button class="logout-btn" id="logoutBtn">Logout</button>
+    <button class="cancel-btn" id="cancelBtn">Cancel</button>
+  </div>
+
+  <script>
+    // Logout → redirect to login page
+    document.getElementById('logoutBtn').addEventListener('click', () => {
+      alert("You are logged out!");
+      window.location.href = "home.html"; // Replace with login page if needed
+    });
+
+    // Cancel → go back to home page
+    document.getElementById('cancelBtn').addEventListener('click', () => {
+      window.location.href = "main.html"; // Back to main page
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us - College Cafeteria</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Times New Roman', Times, serif; }
+    body { 
+        min-height: 100vh;
+        background-color: #e6c87c; 
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* Header */
+    .header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 15px 40px;
+        border-bottom: 2px solid black;
+        background: transparent;
+    }
+
+    .logo-container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo img {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid rgb(10, 9, 9);
+        box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+        cursor: pointer;
+    }
+
+    .back-arrow {
+        font-size: 2rem;
+        color: #fcf8f8;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: rgba(0,0,0,0.3);
+        border-radius: 50%;
+        width: 50px;
+        height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .back-arrow:hover {
+        color: #e6a400;
+        transform: scale(1.1);
+        background: rgba(0,0,0,0.5);
+    }
+
+    .page-title {
+        font-size: 2.5rem;
+        color: #161414;
+        font-weight: bold;
+        text-align: center;
+        flex: 1;
+    }
+
+    .header-spacer {
+        width: 120px;
+    }
+
+    /* Info Section */
+    .info {
+        text-align: center;
+        color: #161515;
+        padding: 40px 20px;
+    }
+
+    .info p {
+        font-size: 18px;
+        margin-bottom: 10px;
+    }
+
+    .btn {
+        display: inline-block;
+        padding: 12px 25px;
+        background-color: #ed4738;
+        color: #070606;
+        border-radius: 10px;
+        font-weight: 600;
+        margin-top: 15px;
+        text-decoration: none;
+        transition: 0.3s;
+    }
+
+    .btn:hover {
+        background-color: #e7d210;
+        transform: scale(1.08);
+    }
+
+    /* Main Content */
+    main {
+        flex: 1;
+        padding: 60px 20px;
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        max-width: 1000px;
+        margin: 0 auto;
+        width: 100%;
+    }
+
+    .contact-text, .contact-info {
+        flex: 1;
+        max-width: 400px;
+        text-align: center;
+        color: #0d0909;
+    }
+
+    .contact-text {
+        font-size: 1.2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact-info div {
+        font-size: 1.1rem;
+        margin-bottom: 30px;
+    }
+
+    /* Feedback Button */
+    .feedback-btn {
+        margin-top: 20px;
+        padding: 12px 25px;
+        background: red;
+        color: white;
+        border: none;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+        transition: background 0.3s;
+    }
+
+    .feedback-btn:hover { background: darkred; }
+
+    /* Popup Form */
+    .popup {
+        display: none;
+        position: fixed;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(0,0,0,0.5);
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        padding: 20px;
+    }
+
+    .popup-content {
+        background: #e0e0e0;
+        padding: 30px;
+        border-radius: 20px;
+        width: 90%;
+        max-width: 400px;
+        text-align: center;
+        position: relative;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .popup-content img {
+        width: 80px;
+        margin-bottom: 15px;
+        border-radius: 10px;
+    }
+
+    .popup-content h2 {
+        margin-bottom: 20px;
+        font-size: 1.3rem;
+        color: #333;
+    }
+
+    .stars {
+        display: flex;
+        justify-content: center;
+        gap: 8px;
+        margin-bottom: 15px;
+        cursor: pointer;
+    }
+
+    .stars span {
+        font-size: 2.2rem;
+        color: #ccc;
+        transition: color 0.2s;
+    }
+
+    .stars span.hover,
+    .stars span.selected { color: gold; }
+
+    textarea {
+        width: 100%;
+        padding: 10px;
+        resize: none;
+        border-radius: 12px;
+        border: 1px solid #ccc;
+        margin-bottom: 15px;
+        font-size: 1rem;
+    }
+
+    .popup-content input[type="email"] {
+        width: 100%;
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 12px;
+        border: 1px solid #ccc;
+        font-size: 1rem;
+    }
+
+    .submit-btn {
+        background: green;
+        color: white;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 25px;
+        cursor: pointer;
+        font-size: 1rem;
+        width: 100%;
+        max-width: 200px;
+    }
+
+    .submit-btn:hover { background: darkgreen; }
+
+    /* Footer */
+    footer {
+        text-align: center;
+        padding: 20px 0;
+        background: #222;
+        color: white;
+    }
+
+    footer .social-icons {
+        margin-top: 10px;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        font-size: 1.5rem;
+    }
+
+    footer .social-icons a {
+        color: rgb(226, 186, 186);
+        font-size: 1.8rem;
+        margin: 0 10px;
+        transition: color 0.3s;
+    }
+
+    footer .social-icons a:hover { color: #e4ad59; }
+
+    /* Responsive Design */
+    @media (max-width: 768px) {
+        .header {
+            flex-direction: column;
+            gap: 15px;
+            padding: 15px 20px;
+        }
+
+        .page-title {
+            order: -1;
+            font-size: 2rem;
+        }
+
+        .header-spacer {
+            display: none;
+        }
+
+        .logo-container {
+            order: 1;
+        }
+
+        main {
+            flex-direction: column;
+            align-items: center;
+            padding: 40px 20px;
+            gap: 30px;
+        }
+
+        .contact-text, .contact-info {
+            max-width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .header {
+            padding: 10px 15px;
+        }
+
+        .logo img {
+            width: 80px;
+            height: 80px;
+        }
+
+        .back-arrow {
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+        }
+
+        .page-title {
+            font-size: 1.8rem;
+        }
+
+        .info {
+            padding: 30px 15px;
+        }
+
+        .info p {
+            font-size: 16px;
+        }
+
+        main {
+            padding: 30px 15px;
+        }
+
+        .popup-content {
+            padding: 20px;
+        }
+    }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="header">
+
+            <div class="back-arrow" id="backArrow">
+                <i class="fas fa-arrow-left"></i>
+            </div>
+        </div>
+        <div class="page-title">
+            Contact Us
+        </div>
+        <div class="header-spacer"></div>
+    </div>
+
+    <div class="info">
+        <p>Feel free to reach out for any queries or suggestions</p>
+        <a href="#contact-content" class="btn">Get In Touch</a>
+    </div>
+</header>
+
+<main id="contact-content">
+    <div class="contact-text">
+        Feel free to contact us for any queries or suggestions regarding our cafeteria services.
+        <button class="feedback-btn">Give Feedback</button>
+    </div>
+    <div class="contact-info">
+        <div>
+            <strong>Phone Number</strong><br>
+            📞 +975 17735489
+        </div>
+        <div>
+            <strong>Email Address</strong><br>
+            ✉️ collegecafeteria@gmal.com
+        </div>
+    </div>
+</main>
+
+<!-- Popup Feedback Form -->
+<div class="popup">
+    <div class="popup-content">
+        <span class="close-btn">&times;</span>
+        <img src="food.jpg" alt="Food Image">
+        <h2>Your feedback is important to us</h2>
+        <form id="feedbackForm" action="https://formspree.io/f/xjvnyqev" method="POST">
+            <input type="hidden" name="_replyto" value="08230212.sce@rub.edu.bt">
+            <input type="hidden" name="_subject" value="New Cafeteria Feedback">
+            <div class="stars">
+                <span data-value="1">★</span>
+                <span data-value="2">★</span>
+                <span data-value="3">★</span>
+                <span data-value="4">★</span>
+                <span data-value="5">★</span>
+            </div>
+            <input type="hidden" name="rating" id="ratingInput" value="0">
+            <textarea name="message" rows="4" placeholder="Write your comments..." required></textarea>
+            <input type="email" name="email" placeholder="Your email (optional)">
+            <button type="submit" class="submit-btn">Submit</button>
+        </form>
+    </div>
+</div>
+
+<footer>
+    <p>2025 College Cafeteria. All rights reserved. @projectwork</p>
+    <div class="social-icons">
+        <a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="https://telegram.org/" target="_blank" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+        <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+    </div>
+</footer>
+
+<script>
+    // Logo click functionality
+    const logoBtn = document.getElementById("logoBtn");
+    if (logoBtn) {
+        logoBtn.addEventListener("click", () => {
+            window.location.href = "{% url 'main' %}";
+        });
+    }
+
+    // Back arrow functionality
+    const backArrow = document.getElementById("backArrow");
+    if (backArrow) {
+        backArrow.addEventListener("click", () => {
+            window.location.href = "{% url 'main' %}";
+        });
+    }
+
+    // Popup functionality
+    const feedbackBtn = document.querySelector('.feedback-btn');
+    const popup = document.querySelector('.popup');
+    const closeBtn = document.querySelector('.close-btn');
+    feedbackBtn.addEventListener('click', () => popup.style.display = 'flex');
+    closeBtn.addEventListener('click', () => popup.style.display = 'none');
+    window.addEventListener('click', (e) => { if(e.target === popup) popup.style.display = 'none'; });
+
+    // Star rating
+    const stars = document.querySelectorAll('.stars span');
+    const ratingInput = document.getElementById('ratingInput');
+    let selectedRating = 0;
+
+    stars.forEach(star => {
+        star.addEventListener('mouseover', () => {
+            stars.forEach(s => s.classList.remove('hover'));
+            for(let i=0; i<star.dataset.value; i++) stars[i].classList.add('hover');
+        });
+        star.addEventListener('mouseout', () => stars.forEach(s => s.classList.remove('hover')));
+        star.addEventListener('click', () => {
+            selectedRating = star.dataset.value;
+            ratingInput.value = selectedRating;
+            stars.forEach(s => s.classList.remove('selected'));
+            for(let i=0; i<selectedRating; i++) stars[i].classList.add('selected');
+        });
+    });
+
+    // Form submission
+    document.getElementById('feedbackForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        if (selectedRating === 0) {
+            alert('Please select a rating!');
+            return;
+        }
+
+        const submitBtn = this.querySelector('.submit-btn');
+        submitBtn.textContent = 'Sending...';
+        submitBtn.disabled = true;
+
+        fetch(this.action, {
+            method: 'POST',
+            body: new FormData(this),
+            headers: {
+                'Accept': 'application/json'
+            }
+        }).then(response => {
+            if (response.ok) {
+                alert('Thank you for your feedback! We appreciate your input.');
+                this.reset();
+                stars.forEach(s => s.classList.remove('selected'));
+                selectedRating = 0;
+                ratingInput.value = '0';
+                popup.style.display = 'none';
+            } else {
+                alert('There was a problem sending your feedback. Please try again.');
+            }
+        }).catch(error => {
+            alert('There was a problem sending your feedback. Please try again.');
+        }).finally(() => {
+            submitBtn.textContent = 'Submit';
+            submitBtn.disabled = false;
+        });
+    });
+</script>
+
+</body>
+</html>

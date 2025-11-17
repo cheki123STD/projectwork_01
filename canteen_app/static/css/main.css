@@ -1,0 +1,335 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Times New Roman', Times, serif;
+}
+
+body {
+  min-height: 100vh;
+  background-color: #e2b034; 
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -35%;
+  transform: translateY(-50%);
+  width: 90%;
+  height: 100%;
+  background-color: #857f7f;  
+  border-radius: 50%;
+  z-index: -1;
+}
+
+/* ---------------------- HEADER ---------------------- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  border-bottom: 2px solid black;
+  background: transparent;
+  flex-wrap: wrap;
+}
+
+.logo img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgb(10, 9, 9);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+  cursor: pointer;
+}
+
+/* NAVIGATION */
+.nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.nav ul a {
+  text-decoration: none;
+}
+
+.nav ul li {
+  color: #f3ecec;
+  font-weight: 1000;
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: 0.3s;
+}
+
+.nav ul li:hover {
+  background-color: #ec6b4f;
+  color: #000;
+  transform: scale(1.05);
+}
+
+/* ACCOUNT AREA */
+.account ul {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  list-style: none;
+  flex-wrap: wrap;
+}
+
+.account input {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+}
+
+.account button {
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: none;
+  background-color: #5c5b5a;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.account button:hover {
+  background-color: #e6a400;
+}
+
+/* ---------------------- INFO SECTION ---------------------- */
+.info {
+  text-align: center;
+  color: #fcf8f8;
+  padding: 40px 10px;
+}
+
+.info h1{
+  font-size: 30px;
+}
+
+.info p {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.btn {
+  display: inline-block;
+  padding: 10px 25px;
+  background-color: #ed4738;
+  color: #070606;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-top: 15px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn:hover {
+  background-color: #e6a400;
+  transform: scale(1.08);
+}
+
+/* ---------------------- FEATURES SECTION ---------------------- */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 30px;
+  padding: 40px 20px;
+}
+
+.feature {
+  text-align: center;
+  padding: 0;
+}
+
+.feature img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin: 0 auto 10px auto;
+  border: 5px solid white;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+}
+
+.feature h2 {
+  font-size: 24px;
+  color: #faf4f4;
+  margin-bottom: 5px;
+}
+
+.feature p {
+  font-size: 16px;
+  color: #f3ebeb;
+}
+
+/* ---------------------- FOOTER ---------------------- */
+footer {
+  text-align: center;
+  padding: 10px 0; 
+  background-color: #d9d9d9;
+  border-top: 2px solid black;
+  color: #111010;
+  font-weight: 600;
+}
+
+/* ---------------------- LOGOUT POPUP ---------------------- */
+.logout-popup {
+  display: none; 
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.logout-box {
+  background: #fff;
+  padding: 25px 35px;
+  border-radius: 12px;
+  text-align: center;
+  max-width: 400px;
+  width: 90%;
+  position: relative;
+  animation: zoomIn 0.25s ease;
+}
+
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+.close-logout {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.logout-btns {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.logout-btns .logout {
+  background-color: #f10a1d;
+  color: #fff;
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.logout-btns .cancel {
+  background-color: #ccc;
+  color: #000;
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+.cancel:hover {
+  background: #bfbfbf;
+}
+
+/* ========================= RESPONSIVE MEDIA QUERIES ========================= */
+
+/* Tablets */
+@media (max-width: 1024px) {
+  .header {
+    padding: 10px 20px;
+  }
+
+  .info h1 {
+    font-size: 28px;
+  }
+
+  .info p {
+    font-size: 16px;
+  }
+
+  .btn {
+    padding: 8px 20px;
+    font-size: 16px;
+  }
+}
+
+/* Phones */
+@media (max-width: 768px) {
+  .header {
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+
+  .nav ul {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .account ul {
+    justify-content: center;
+    gap: 10px;
+  }
+
+  .features {
+    grid-template-columns: 1fr 1fr;
+    padding: 20px;
+  }
+
+  .feature img {
+    width: 140px;
+    height: 140px;
+  }
+
+  .feature h2 {
+    font-size: 22px;
+  }
+
+  .feature p {
+    font-size: 15px;
+  }
+}
+
+/* Small Phones */
+@media (max-width: 480px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+
+  .info h1 {
+    font-size: 22px;
+  }
+
+  .info p {
+    font-size: 14px;
+  }
+
+  .feature img {
+    width: 120px;
+    height: 120px;
+  }
+
+  .feature h2 {
+    font-size: 20px;
+  }
+
+  .feature p {
+    font-size: 13px;
+  }
+}

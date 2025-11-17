@@ -1,0 +1,119 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Canteen Cafeteria | Home</title>
+  <link rel="stylesheet" href="{% static 'css/main.css' %}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+
+  <header>
+    <div class="header">
+      <div class="logo">
+        <img src="{% static 'images/logo.jpg' %}" alt="Photo">
+      </div>
+
+      <div class="nav">
+        <ul>
+            <a href="{% url 'service' %}"><li>Service</li></a>
+            <a href="{% url 'about' %}"><li>About Us</li></a>
+            <a href="{% url 'menu' %}"><li>Menu</li></a>
+            <a href="{% url 'reservation' %}"><li>Table Reservation</li></a>
+            <a href="{% url 'cancellation' %}"><li>Cancellation</li></a>
+            <a href="{% url 'contact' %}"><li>Contact Us</li></a>
+        </ul>
+      </div>
+
+     <div class="account">
+  <ul>
+    <li><i class="fa-solid fa-user" id="user-lap"></i></li>
+  </ul>
+  <div class="logout-popup" id="logoutPopup">
+    <div class="logout-box">
+      <span class="close-logout" id="closeLogout">&times;</span>
+      <h2>Are you sure you want to log out?</h2>
+      <div class="logout-btns">
+        <button id="confirmLogout" class="logout">Log Out</button>
+        <button id="cancelLogout" class="cancel">Cancel</button>
+      </div>
+    </div>
+  </div>
+</div>
+</header>
+
+
+    <div class="info">
+      <h1>Welcome to Canteen Cafeteria</h1>
+      <p>Delicious Bites, Happy Heart</p>
+      <a href="{% url 'menu' %}" class="btn">Order Now</a>
+    </div>
+
+  <section class="features">
+    <div class="feature">
+      <img src="{% static 'images/finger.webp' %}" alt="Delicious Food">
+      <h2>Enjoy Delicious Food</h2>
+      <p>Freshly cooked meals, enjoy at your best.</p>
+    </div>
+    <div class="feature">
+      <img src="{% static 'images/fried.png' %}" alt="Drinks">
+      <h2>Refreshing Drinks</h2>
+      <p>Cool down with our signature popsicles and juices.</p>
+    </div>
+    <div class="feature">
+      <img src="{% static 'images/chicken.webp' %}" alt="Desserts">
+      <h2>Sweet Treats</h2>
+      <p>Delight your taste buds with our homemade desserts.</p>
+    </div>
+    <div class="feature">
+      <img src="{% static 'images/table.jpg' %}" alt="Cozy Place">
+      <h2>Cozy Place</h2>
+      <p>Enjoy meals and memories with your favorite people.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 All rights reserved. @projectwork.</p>
+  </footer>
+
+  <script src="{% static 'js/main.js' %}"></script>
+
+  <script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const logoutPopup = document.getElementById("logoutPopup");
+  const userIcon = document.getElementById("user-lap");
+  const closeLogout = document.getElementById("closeLogout");
+  const cancelLogout = document.getElementById("cancelLogout");
+  const confirmLogout = document.getElementById("confirmLogout");
+
+  // hide popup initially
+  logoutPopup.style.display = "none";
+
+  // click user icon → show popup
+  userIcon.addEventListener("click", () => {
+    logoutPopup.style.display = "flex";
+  });
+
+  // close (X) button → hide popup
+  closeLogout.addEventListener("click", () => {
+    logoutPopup.style.display = "none";
+  });
+
+  // cancel button → hide popup (stay on main.html)
+  cancelLogout.addEventListener("click", () => {
+    logoutPopup.style.display = "none";
+  });
+
+  // logout button → redirect to login page (home.html)
+  confirmLogout.addEventListener("click", () => {
+    window.location.href = "{% url 'home' %}"; // redirect to login page
+  });
+
+});
+</script>
+
+</body>
+</html>

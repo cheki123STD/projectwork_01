@@ -1,0 +1,203 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Canteen Cafeteria | Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+<link rel="stylesheet" href="{% static 'css/service.css' %}">
+</head>
+<body>
+
+  <!-- Home Page Style Header -->
+  <header>
+    <div class="header">
+      <div class="logo">
+        <img src="{% static 'images/logo.jpg' %}" alt="Canteen Logo" id="logoBtn">
+      </div>
+
+      <div class="nav">
+        <ul>
+          <a href="{% url 'home' %}"><li>Home</li></a>
+          <a href="{% url 'about' %}"><li>About Us</li></a>
+          <a href="{% url 'menu' %}"><li>Menu</li></a>
+          <a href="{% url 'reservation' %}"><li>Table Reservation</li></a>
+          <a href="{% url 'cancellation' %}"><li>Cancellation</li></a>
+          <a href="{% url 'contact' %}"><li>Contact Us</li></a>
+        </ul>
+      </div>
+
+      <div class="account">
+        <ul>
+          <li>
+            <input type="text" id="searchInput" placeholder="Search...">
+            <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </li>
+          <li><i class="fa-solid fa-user" id="user-lap"></i></li>
+        </ul>
+        <div class="logout-popup" id="logoutPopup">
+          <div class="logout-box">
+            <span class="close-logout" id="closeLogout">&times;</span>
+            <h2>Are you sure you want to log out?</h2>
+            <div class="logout-btns">
+              <button id="confirmLogout" class="logout">Log Out</button>
+              <button id="cancelLogout" class="cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bar">
+        <i class="fa-solid fa-bars" id="hamburgerMenu"></i>
+      </div>
+    </div>
+
+    <div class="info">
+      <h1>Our Services</h1>
+      <p>Quality Food, Excellent Service</p>
+      <a href="{% url 'menu' %}" class="btn">Order Now</a>
+    </div>
+
+    <!-- Sidebar Menu -->
+    <div class="sidebar" id="sidebarMenu">
+      <a href="{% url 'home' %}">Home</a>
+      <a href="{% url 'service' %}">Service</a>
+      <a href="{% url 'about' %}">About Us</a>
+      <a href="{% url 'menu' %}">Menu</a>
+      <a href="{% url 'reservation' %}">Table Reservation</a>
+      <a href="{% url 'cancellation' %}">Cancellation</a>
+      <a href="{% url 'contact' %}">Contact Us</a>
+    </div>
+  </header>
+
+  <!-- Popular Dishes Section -->
+  <section class="popular-dishes">
+    <div class="container">
+      <h2>Popular Dishes</h2>
+      
+      <div class="carousel-container">
+        <button class="carousel-arrow prev" id="prevBtn">&#10094;</button>
+        
+        <div class="carousel-track" id="carouselTrack">
+          <div class="dish-card">
+            <div class="dish-image">
+              <img src="{% static 'images/fried.png' %}" alt="Fried Rice">
+            </div>
+            <div class="dish-info">
+              <h3>Fried Rice</h3>
+              <p class="price">Veg: Nu.60</p>
+              <p class="price">Non-Veg: Nu.80</p>
+            </div>
+          </div>
+          
+          <div class="dish-card">
+            <div class="dish-image">
+              <img src="{% static 'images/rice and curry.jpg' %}" alt="Rice and Curry">
+            </div>
+            <div class="dish-info">
+              <h3>Rice and Curry</h3>
+              <p class="price">Nu.150</p>
+            </div>
+          </div>
+          
+          <div class="dish-card">
+            <div class="dish-image">
+              <img src="{% static 'images/momo.jpg' %}" alt="Momo">
+            </div>
+            <div class="dish-info">
+              <h3>Momo</h3>
+              <p class="price">Veg: Nu.50</p>
+              <p class="price">Non-Veg: Nu.70</p>
+            </div>
+          </div>
+          
+          <div class="dish-card">
+            <div class="dish-image">
+              <img src="{% static 'images/chowmin.jpg' %}" alt="Chowmein">
+            </div>
+            <div class="dish-info">
+              <h3>Chowmein</h3>
+              <p class="price">Nu.45</p>
+            </div>
+          </div>
+        </div>
+        
+        <button class="carousel-arrow next" id="nextBtn">&#10095;</button>
+      </div>
+      
+      <div class="carousel-indicators" id="carouselIndicators">
+        <span class="indicator active" data-index="0"></span>
+        <span class="indicator" data-index="1"></span>
+        <span class="indicator" data-index="2"></span>
+        <span class="indicator" data-index="3"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Info Section -->
+  <section class="info-section">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">🕒</div>
+          <h3>Opening Hours</h3>
+          <p>Monday-Friday: 8am-9pm</p>
+          <p>Saturday-Sunday: 9am-10pm</p>
+        </div>
+        
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <h3>Location</h3>
+          <p>College Campus, Building A</p>
+          <p>Ground Floor</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Note Section -->
+  <section class="note-section">
+    <div class="container">
+      <div class="note-box">
+        <h3>Important Information</h3>
+        <div class="note-content">
+          <p><strong>Fresh Ingredients:</strong> We use fresh, locally sourced ingredients daily to ensure the highest quality meals.</p>
+          <p><strong>Affordable Prices:</strong> Our meals are priced to be accessible for all students on a budget.</p>
+          <p><strong>Special Dietary Needs:</strong> We accommodate vegetarian, vegan, and gluten-free requirements.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <span class="feature-icon">⚡</span>
+            <span>Fast Service</span>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">🌱</span>
+            <span>Fresh Ingredients</span>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">💰</span>
+            <span>Affordable Prices</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <p>&copy; 2025 College Cafeteria. All rights reserved. @projectwork</p>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://telegram.org/" target="_blank" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+          <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+<script src="{% static 'js/service.js' %}"></script>
+</body>
+</html>

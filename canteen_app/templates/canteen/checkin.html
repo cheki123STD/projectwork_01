@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Check-In Page</title>
+  <link rel="stylesheet" href="{% static 'css/checkin.css' %}">
+</head>
+<body>
+
+  <div class="container">
+    <h2>Check-In Details</h2>
+
+    <!-- Booking Info will be injected here -->
+    <div id="bookingInfo" class="booking-info-box">
+      <p>Loading booking details...</p>
+    </div>
+
+    <a href="{% url 'reservation' %}" class="back-btn">Back to Reservation</a>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const bookingDiv = document.getElementById("bookingInfo");
+
+        // Get bookings from localStorage
+        let bookings = JSON.parse(localStorage.getItem("bookings")) || [];
+
+        if (bookings.length > 0) {
+            // Display the most recent booking
+            const lastBooking = bookings[bookings.length - 1];
+
+            bookingDiv.innerHTML = `
+                <p><strong>Table Number:</strong> ${lastBooking.table}</p>
+                <p><strong>Date:</strong> ${lastBooking.date}</p>
+                <p><strong>Duration:</strong> ${lastBooking.duration} hours</p>
+            `;
+        } else {
+            bookingDiv.innerHTML = "<p>No booking found.</p>";
+        }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,115 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table Reservation</title>
+  <link rel="stylesheet" href="{% static 'css/reser.css' %}">
+  <style>
+    
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="hamburger" id="hamburgerMenu">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+</header>
+
+<div class="sidebar" id="sidebarMenu">
+  <ul>
+    <li><a href="{% url 'service' %}">Service</a></li>
+    <li><a href="{% url 'main' %}">Home</a></li>
+    <li><a href="{% url 'about' %}">About</a></li>
+    <li><a href="{% url 'reservation' %}">Reservation</a></li>
+    <li><a href="{% url 'contact' %}">Contact</a></li>
+    <li><a href="{% url 'menu' %}">Menu</a></li>
+    <li><a href="{% url 'cancellation' %}">Cancellation</a></li>
+
+  </ul>
+</div>
+
+<h1>Table Reservation</h1>
+<p>Your Table Will be Reserved For You!</p>
+
+<div class="table-row">
+  <div class="table">1</div>
+  <div class="table">2</div>
+  <div class="table">3</div>
+  <div class="table">4</div>
+</div>
+
+<div class="table-row">
+  <div class="table">5</div>
+  <div class="table">6</div>
+  <div class="table">7</div>
+  <div class="table">8</div>
+</div>
+
+<div class="table-row">
+  <div class="table">9</div>
+  <div class="table">10</div>
+  <div class="table">11</div>
+  <div class="table">12</div>
+</div>
+
+<div class="table-row">
+  <div class="table">13</div>
+  <div class="table">14</div>
+  <div class="table">15</div>
+  <div class="table">16</div>
+</div>
+
+<div id="checkinContainer"></div>
+
+  <div class="info-panel">
+  <p><strong>Total Seats:</strong> 16</p>
+  <div class="legend">
+    <div><span class="available-box"></span> Available seat</div>
+    <div><span class="reserved-box"></span> Reserved seat</div>
+    <p>select any table in your convinience! <br> 
+      Your table will be reserved for you.</p>
+  </div>
+
+  <div class="container"></div>
+  <p>NOTES: <br> Your table will be canceled within 3 hrs of booking. <br> 
+  For further manual booking, please contact us.</p></div>
+</div>
+
+<!-- BOOK NOW BUTTON -->
+<button id="bookNow">Book Now</button>
+
+<!-- BOOKING FORM -->
+<div class="booking-section" id="bookingSection">
+  <h2>Booking Details</h2>
+
+  <label for="date">Select Date:</label><br>
+  <input type="date" id="date"><br><br>
+
+  <label for="duration">Duration:</label><br>
+  <select id="duration">
+    <option value="">Select Duration</option>
+    <option>30 Minutes</option>
+    <option>1 Hour</option>
+    <option>1 Hour 30 Minutes</option>
+    <option>2 Hours</option>
+  </select><br><br>
+
+  <label for="tableNumber">Table Number:</label><br>
+  <input type="number" id="tableNumber" min="1" max="16" placeholder="Enter table number"><br><br>
+
+  <button id="finishBooking">Confirm Booking</button>
+</div>
+
+
+<footer>
+  <p>© 2025 All rights reserved</p>
+</footer>
+
+<script src="{% static 'js/reser.js' %}"></script>
+</body>
+</html>

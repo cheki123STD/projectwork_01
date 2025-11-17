@@ -1,0 +1,29 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reservation Successful</title>
+  <link rel="stylesheet" href="{% static 'css/ack.css' %}">
+</head>
+<body>
+
+<div class="ack-container">
+  <div class="ack-message">
+    <h1>Your Reservation is Successful!</h1>
+    <p>Thank you for the reservation! We hope to provide a great service.</p>
+    <p id="bookingInfo"></p>
+    <button onclick="window.location.href={% url 'reservation' %}">Exit</button>
+    <button onclick="window.location.href={% url 'checkin' %}">Check In</button>
+  </div>
+
+  <div class="ack-image">
+    <img src="{% static 'images/table.jpg' %}" alt="Canteen Image">
+  </div>
+</div>
+
+
+
+</body>
+</html>

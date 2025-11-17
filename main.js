@@ -177,7 +177,8 @@ document.addEventListener("DOMContentLoaded", function () {
     const query = searchInput.value.trim().toLowerCase();
 
     switch(query) {
-      case "home": window.location.href = "home.html"; break;
+      case "service": window.location.href = "service.html"; break;
+      case "home": window.location.href = "main.html"; break;
       case "about":
       case "about us": window.location.href = "about.html"; break;
       case "menu": window.location.href = "menu.html"; break;

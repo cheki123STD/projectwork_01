@@ -1,80 +1,202 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>College Cafeteria</title>
-<link rel="stylesheet" href="service.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>College Canteen Cafeteria | Services</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+  <link rel="stylesheet" href="service.css">
 </head>
 <body>
 
-<header class="header">
-
-  <div class="left-logo">
-    <img src="photo_2025-11-09_13-47-43.jpg" alt="Logo">
-  </div>
-
-  
-  <button class="back-btn" onclick="window.history.back()">⟵ Back</button>
-
-  <div class="title">
-    <h1><mark>College Cafeteria</mark></h1>
-    <h2><mark>Serving fresh, tasty, and affordable meals every day</mark></h2>
-  </div>
-
-</header>
-
-<section class="popular">
-  <h2>POPULAR DISH TODAY</h2>
-
-  <div class="carousel-container">
-
-    <button class="arrow left" onclick="moveSlide(-1)">&#10094;</button>
-
-    <div class="carousel-track">
-      <div class="item">
-        <img src="image.png" alt="Fried Rice">
-        <p>Fried Rice<br>(Veg) Nu.60<br>(Non-Veg) Nu.80</p>
+  <!-- Home Page Style Header -->
+  <header>
+    <div class="header">
+      <div class="logo">
+        <img src="logo.jpg" alt="Canteen Logo" id="logoBtn">
       </div>
 
-      <div class="item">
-        <img src="https://www.sanjanafeasts.co.uk/wp-content/uploads/2025/02/Cheese-Potato-Kewa-Datshi-from-Bhutan-with-rice-683x1024.jpg" alt="Rice and Curry">
-        <p>Rice and Curry<br>Nu.150</p>
+      <div class="nav">
+        <ul>
+          <a href="main.html"><li>Home</li></a>
+          <a href="about.html"><li>About Us</li></a>
+          <a href="menu.html"><li>Menu</li></a>
+          <a href="reservation.html"><li>Table Reservation</li></a>
+          <a href="cancellation.html"><li>Cancellation</li></a>
+          <a href="contact.html"><li>Contact Us</li></a>
+        </ul>
       </div>
 
-      <div class="item">
-        <img src="https://www.thecuriouschickpea.com/wp-content/uploads/2018/12/Tibetan-Veggie-Momos-4.jpg" alt="Momo">
-        <p>Momo<br>(Veg) Nu.50<br>(Non-Veg) Nu.70</p>
+      <div class="account">
+        <ul>
+          <li>
+            <input type="text" id="searchInput" placeholder="Search...">
+            <button id="searchBtn"><i class="fa-solid fa-magnifying-glass"></i></button>
+          </li>
+          <li><i class="fa-solid fa-user" id="user-lap"></i></li>
+        </ul>
+        <div class="logout-popup" id="logoutPopup">
+          <div class="logout-box">
+            <span class="close-logout" id="closeLogout">&times;</span>
+            <h2>Are you sure you want to log out?</h2>
+            <div class="logout-btns">
+              <button id="confirmLogout" class="logout">Log Out</button>
+              <button id="cancelLogout" class="cancel">Cancel</button>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="item">
-        <img src="https://bellyfull.net/wp-content/uploads/2022/08/Chow-Mein-blog-3.jpg" alt="Chowmein">
-        <p>Chowmein<br>Nu.45</p>
+      <div class="bar">
+        <i class="fa-solid fa-bars" id="hamburgerMenu"></i>
       </div>
     </div>
 
-    <button class="arrow right" onclick="moveSlide(1)">&#10095;</button>
+    <div class="info">
+      <h1>Our Services</h1>
+      <p>Quality Food, Excellent Service</p>
+      <a href="menu.html" class="btn">Order Now</a>
+    </div>
 
-  </div>
-</section>
+    <!-- Sidebar Menu -->
+    <div class="sidebar" id="sidebarMenu">
+      <a href="home.html">Home</a>
+      <a href="service.html">Service</a>
+      <a href="about.html">About Us</a>
+      <a href="menu.html">Menu</a>
+      <a href="reservation.html">Table Reservation</a>
+      <a href="cancellation.html">Cancellation</a>
+      <a href="contact.html">Contact Us</a>
+    </div>
+  </header>
 
+  <!-- Popular Dishes Section -->
+  <section class="popular-dishes">
+    <div class="container">
+      <h2>Popular Dishes</h2>
+      
+      <div class="carousel-container">
+        <button class="carousel-arrow prev" id="prevBtn">&#10094;</button>
+        
+        <div class="carousel-track" id="carouselTrack">
+          <div class="dish-card">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1603133872878-684f208fb84b?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Fried Rice">
+            </div>
+            <div class="dish-info">
+              <h3>Fried Rice</h3>
+              <p class="price">Veg: Nu.60</p>
+              <p class="price">Non-Veg: Nu.80</p>
+            </div>
+          </div>
+          
+          <div class="dish-card">
+            <div class="dish-image">
+              <img src="rice and curry.jpg" alt="Rice and Curry">
+            </div>
+            <div class="dish-info">
+              <h3>Rice and Curry</h3>
+              <p class="price">Nu.150</p>
+            </div>
+          </div>
+          
+          <div class="dish-card">
+            <div class="dish-image">
+              <img src="momo.jpg" alt="Momo">
+            </div>
+            <div class="dish-info">
+              <h3>Momo</h3>
+              <p class="price">Veg: Nu.50</p>
+              <p class="price">Non-Veg: Nu.70</p>
+            </div>
+          </div>
+          
+          <div class="dish-card">
+            <div class="dish-image">
+              <img src="https://images.unsplash.com/photo-1585032226651-759b368d7246?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60" alt="Chowmein">
+            </div>
+            <div class="dish-info">
+              <h3>Chowmein</h3>
+              <p class="price">Nu.45</p>
+            </div>
+          </div>
+        </div>
+        
+        <button class="carousel-arrow next" id="nextBtn">&#10095;</button>
+      </div>
+      
+      <div class="carousel-indicators" id="carouselIndicators">
+        <span class="indicator active" data-index="0"></span>
+        <span class="indicator" data-index="1"></span>
+        <span class="indicator" data-index="2"></span>
+        <span class="indicator" data-index="3"></span>
+      </div>
+    </div>
+  </section>
 
-<!-- Notes Box -->
-<div class="note-box">
-  <h3>📌 Important Information</h3>
-  <p><strong>Opening Hours:</strong><br>
-  Monday–Friday: 8am–9pm<br>
-  Saturday–Sunday: 9am–10pm</p>
-  <p><strong>Note:</strong> Fresh ingredients used daily. Affordable meals for all students.</p>
-  <div class="info">
-  <p>Fast Services <br> Fresh Ingredients <br> Affordable Prices</p></div>
-</div>
+  <!-- Info Section -->
+  <section class="info-section">
+    <div class="container">
+      <div class="info-grid">
+        <div class="info-card">
+          <div class="info-icon">🕒</div>
+          <h3>Opening Hours</h3>
+          <p>Monday-Friday: 8am-9pm</p>
+          <p>Saturday-Sunday: 9am-10pm</p>
+        </div>
+        
+        <div class="info-card">
+          <div class="info-icon">📍</div>
+          <h3>Location</h3>
+          <p>College Campus, Building A</p>
+          <p>Ground Floor</p>
+        </div>
+      </div>
+    </div>
+  </section>
 
- <footer>
-    <hr class="divider">
-    <p>© 2025 All rights reserved. @projectwork.</p>
+  <!-- Note Section -->
+  <section class="note-section">
+    <div class="container">
+      <div class="note-box">
+        <h3>Important Information</h3>
+        <div class="note-content">
+          <p><strong>Fresh Ingredients:</strong> We use fresh, locally sourced ingredients daily to ensure the highest quality meals.</p>
+          <p><strong>Affordable Prices:</strong> Our meals are priced to be accessible for all students on a budget.</p>
+          <p><strong>Special Dietary Needs:</strong> We accommodate vegetarian, vegan, and gluten-free requirements.</p>
+        </div>
+        <div class="features">
+          <div class="feature">
+            <span class="feature-icon">⚡</span>
+            <span>Fast Service</span>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">🌱</span>
+            <span>Fresh Ingredients</span>
+          </div>
+          <div class="feature">
+            <span class="feature-icon">💰</span>
+            <span>Affordable Prices</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+ <!-- Footer -->
+  <footer>
+    <div class="container">
+      <div class="footer-content">
+        <p>&copy; 2025 College Cafeteria. All rights reserved. @projectwork</p>
+        <div class="social-icons">
+          <a href="https://www.facebook.com/" target="_blank" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="https://www.instagram.com/" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="https://telegram.org/" target="_blank" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+          <a href="https://twitter.com/" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+    </div>
   </footer>
-
-<script src="service.js"></script>
+  <script src="service.js"></script>
 </body>
 </html>

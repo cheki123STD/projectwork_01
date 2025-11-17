@@ -1,0 +1,80 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | College Canteen Cafeteria</title>
+  <link rel="stylesheet" href="{% static 'css/about.css' %}">
+  <script src="{% static 'js/about.js' %}" defer></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+</head>
+<body>
+  <header class="top-bar">
+    <a href="{% url 'main' %}" class="back-btn"><i class="fa-solid fa-arrow-left"></i></a>
+    <h1>About us</h1>
+    <i class="fa-solid fa-bars menu-icon"></i>
+  </header>
+
+  <main class="content">
+    <p class="intro">
+      We are a team of college students dedicated to solving everyday campus challenges through technology. 
+      Our project makes it easier for students and staff to pre-order meals, avoid long queues, 
+      and enjoy a faster, more convenient dining experience.
+    </p>
+
+    <p class="goal">
+      Our aim is to save time, reduce food waste, and create a smarter, more efficient canteen service for everyone on campus.
+    </p>
+
+    <h2 class="developer-title">Developers :</h2>
+
+    <div class="developers">
+      <div class="dev-card"> 
+        <img src="{% static 'images/pema.jpg' %}" alt="Pema">
+        <div class="dev-info">
+          <h3>Pema Yangchen</h3>
+          <p>Group Leader</p>
+          <p>Logo and Navigation Page</p>
+        </div>
+      </div>
+
+      <div class="dev-card">
+        <img src="{% static 'images/cheki.jpg' %}" alt="Cheki Wangmo">
+        <div class="dev-info">
+          <h3>Cheki Wangmo</h3>
+          <p>Reservation Page</p>
+        </div>
+      </div>
+
+      <div class="dev-card">
+        <img src="{% static 'images/namgay.jpg' %}" alt="Namgay Wangchuk">
+        <div class="dev-info">
+          <h3>Namgay Wangchuk</h3>
+          <p>Home Page</p>
+        </div>
+      </div>
+
+      <div class="dev-card">
+        <img src="{% static 'images/dechen.jpg' %}" alt="Dechen Wangmo">
+        <div class="dev-info">
+          <h3>Dechen Wangmo</h3>
+          <p>Menu Page</p>
+        </div>
+      </div>
+
+      <div class="dev-card">
+        <img src="{% static 'images/tashi.jpg' %}" alt="Tashi Lhamo">
+        <div class="dev-info">
+          <h3>Tashi Lhamo</h3>
+          <p>Login Page</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 All rights reserved. @projectwork.</p>
+  </footer>
+</body>
+</html>

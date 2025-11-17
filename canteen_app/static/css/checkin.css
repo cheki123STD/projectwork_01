@@ -1,0 +1,48 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #d87920d9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 50px;
+  margin: 0;
+}
+
+.container {
+  background-color: #5e5b5b;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  width: 400px;
+  text-align: center;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+.booking-info-box {
+  background-color: #f6bc36;
+  padding: 20px;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  font-weight: bold;
+}
+
+.booking-info-box p {
+  margin: 10px 0;
+}
+
+.back-btn {
+  display: inline-block;
+  text-decoration: none;
+  background-color: #010402;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+}
+
+.back-btn:hover {
+  background-color: #075212;
+}

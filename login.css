@@ -1,0 +1,57 @@
+.profile-container {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid #333;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.profile-popup {
+  display: none; /* hidden initially */
+  position: absolute;
+  top: 60px; /* below the icon */
+  right: 0;
+  background: #fff;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+  padding: 10px;
+  width: 120px;
+  text-align: center;
+  z-index: 1000;
+}
+
+.profile-popup button {
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+  margin: 5px 0;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s;
+}
+
+#logoutBtn {
+  background-color: #f44336;
+  color: #fff;
+}
+
+#logoutBtn:hover {
+  background-color: #d32f2f;
+}
+
+#cancelBtn {
+  background-color: #ccc;
+}
+
+#cancelBtn:hover {
+  background-color: #b3b3b3;
+}
